@@ -1,0 +1,21 @@
+# Template file for 'moonshade'
+pkgname=moonshade
+version=0.3.0
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config"
+makedepends="MesaLib-devel wayland-devel libxkbcommon-devel"
+depends="libpulseaudio"
+short_desc="Live wallpaper written in Lua for Wayland"
+license="MIT"
+homepage="https://github.com/pithos-day/moonshade"
+changelog="https://raw.githubusercontent.com/pithos-day/moonshade/main/CHANGELOG.md"
+distfiles="https://github.com/pithos-day/moonshade/archive/refs/tags/v${version}.tar.gz"
+checksum=754f11b6017ed213c6ea5cc48d7fca62b83b161e075d89f65c12fa796f3a348b
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+	vcopy docs usr/share/doc/${pkgname}
+	vcopy examples usr/share/doc/${pkgname}
+}
