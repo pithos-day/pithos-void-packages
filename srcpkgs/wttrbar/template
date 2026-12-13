@@ -1,0 +1,17 @@
+# Template file for 'wttrbar'
+pkgname=wttrbar
+version=0.15.3
+revision=1
+build_style=cargo
+hostmakedepends="pkg-config"
+makedepends="openssl-devel"
+short_desc="Custom module for showing the weather in Waybar, using wttr.in"
+license="MIT"
+homepage="https://github.com/bjesus/wttrbar"
+distfiles="https://github.com/bjesus/wttrbar/archive/refs/tags/${version}.tar.gz"
+checksum=08167ce9c47bddb863f9d7263c8e043485ed78f1c73a501cf3b273b5410f5007
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}
