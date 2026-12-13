@@ -1,0 +1,20 @@
+# Template file for 'font-gen-interface-jp'
+pkgname=font-gen-interface-jp
+version=0.8.1
+revision=1
+depends="font-util"
+short_desc="Japanese typeface harmonizing Inter and Noto Sans JP"
+license="OFL-1.1"
+homepage="https://gen.typesetting.jp/"
+changelog="https://github.com/yamatoiizuka/gen-interface-jp/releases"
+distfiles="https://github.com/yamatoiizuka/gen-interface-jp/releases/download/v${version}/GenInterfaceJP-${version}.zip"
+checksum=bb5c60da4c3f9cda9dd3cb501f2da4ea82a189d5908fdd7aa87f3e808abbbae4
+font_dirs="/usr/share/fonts/TTF"
+
+do_install() {
+	local f
+	for f in "Gen Interface JP"/*.ttf "Gen Interface JP Display"/*.ttf; do
+		vinstall "${f}" 644 usr/share/fonts/TTF
+	done
+	vlicense OFL.txt
+}
