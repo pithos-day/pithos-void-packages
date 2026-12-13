@@ -1,6 +1,6 @@
 # Template file for 'progctl'
 pkgname=progctl
-version=0.1.0
+version=0.2.0
 revision=1
 build_style=go
 go_import_path="github.com/pithos-day/progctl"
@@ -9,7 +9,7 @@ license="MIT"
 homepage="https://github.com/pithos-day/progctl"
 changelog="https://raw.githubusercontent.com/pithos-day/progctl/main/CHANGELOG.md"
 distfiles="https://github.com/pithos-day/progctl/archive/refs/tags/v${version}.tar.gz"
-checksum=eb0748b6fa97466f261c56561402d2d54c5c9b4d4a3bc98ef185f0bceff27545
+checksum=023108a1b72e4ad35ac95e87268df664b209fa975259d8d25c05467a6d7ce49f
 
 post_install() {
 	vlicense LICENSE
