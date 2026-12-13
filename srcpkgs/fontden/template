@@ -1,6 +1,6 @@
 # Template file for 'fontden'
 pkgname=fontden
-version=0.1.0
+version=0.2.0
 revision=1
 build_style=go
 go_import_path="github.com/pithos-day/fontden"
@@ -10,7 +10,7 @@ license="MIT"
 homepage="https://github.com/pithos-day/fontden"
 changelog="https://raw.githubusercontent.com/pithos-day/fontden/main/CHANGELOG.md"
 distfiles="https://github.com/pithos-day/fontden/archive/refs/tags/v${version}.tar.gz"
-checksum=d567c68255351f53e30f66191ea24286c216800eb0301ba40313acc3416d260e
+checksum=351a9fa52a6bf9562578adb0b00cd44bf6a259f7590b51cfa4d8ccf51922f9b3
 
 post_install() {
 	vlicense LICENSE
