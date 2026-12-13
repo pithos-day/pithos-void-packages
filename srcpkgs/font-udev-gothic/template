@@ -1,0 +1,48 @@
+# Template file for 'font-udev-gothic'
+pkgname=font-udev-gothic
+version=2.2.0
+revision=1
+create_wrksrc=yes
+skip_extraction="LICENSE"
+depends="font-util"
+short_desc="BIZ UDGothic and JetBrains Mono composite programming font"
+license="OFL-1.1"
+homepage="https://github.com/yuru7/udev-gothic"
+changelog="https://github.com/yuru7/udev-gothic/releases"
+distfiles="${homepage}/releases/download/v${version}/UDEVGothic_v${version}.zip
+ ${homepage}/releases/download/v${version}/UDEVGothic_HS_v${version}.zip
+ ${homepage}/releases/download/v${version}/UDEVGothic_NF_v${version}.zip
+ https://raw.githubusercontent.com/yuru7/udev-gothic/v${version}/LICENSE"
+checksum="c104c171f6ed8922ca52d74cd915a271e427f1e884e51431aae71d99e8b3b47b
+ 570d03cb98d15834a5f6e1323843dfdc9f79d4b0c4bace123bb12de0806d9545
+ 45faeef7b5d8bc591bcc5887a2ca0c5fb9028066f18a5a52cd6f10b7d655ba37
+ 3e04c747c9c9535224f6163a290caf022877759db5183a00aef6134d3f5643f0"
+font_dirs="/usr/share/fonts/TTF"
+
+do_install() {
+	vmkdir usr/share/fonts/TTF
+	vcopy "UDEVGothic_v${version}/*.ttf" usr/share/fonts/TTF
+	vlicense ${XBPS_SRCDISTDIR}/${sourcepkg}-${version}/LICENSE
+}
+
+font-udev-gothic-hs_package() {
+	depends="font-util"
+	short_desc="${short_desc} (HS)"
+	font_dirs="/usr/share/fonts/TTF"
+	pkg_install() {
+		vmkdir usr/share/fonts/TTF
+		vcopy "UDEVGothic_HS_v${version}/*.ttf" usr/share/fonts/TTF
+		vlicense ${XBPS_SRCDISTDIR}/${sourcepkg}-${version}/LICENSE
+	}
+}
+
+font-udev-gothic-nf_package() {
+	depends="font-util"
+	short_desc="${short_desc} (Nerd Fonts)"
+	font_dirs="/usr/share/fonts/TTF"
+	pkg_install() {
+		vmkdir usr/share/fonts/TTF
+		vcopy "UDEVGothic_NF_v${version}/*.ttf" usr/share/fonts/TTF
+		vlicense ${XBPS_SRCDISTDIR}/${sourcepkg}-${version}/LICENSE
+	}
+}
