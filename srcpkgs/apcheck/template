@@ -1,0 +1,18 @@
+# Template file for 'apcheck'
+pkgname=apcheck
+version=0.1.0
+revision=1
+build_style=go
+go_import_path="github.com/pithos-day/apcheck"
+go_ldflags="-X github.com/pithos-day/apcheck/internal/cli.version=v${version}"
+short_desc="CLI to show HoYoverse game stamina from HoYoLAB in the terminal and Waybar"
+license="MIT"
+homepage="https://github.com/pithos-day/apcheck"
+changelog="https://raw.githubusercontent.com/pithos-day/apcheck/main/CHANGELOG.md"
+distfiles="https://github.com/pithos-day/apcheck/archive/refs/tags/v${version}.tar.gz"
+checksum=4ec26924079fb529ef29c3948433057df5e4c57d43c8c785f8c656f5046205f3
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+}
