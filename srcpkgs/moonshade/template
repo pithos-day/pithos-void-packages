@@ -1,6 +1,6 @@
 # Template file for 'moonshade'
 pkgname=moonshade
-version=0.3.0
+version=1.0.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,11 +11,15 @@ license="MIT"
 homepage="https://github.com/pithos-day/moonshade"
 changelog="https://raw.githubusercontent.com/pithos-day/moonshade/main/CHANGELOG.md"
 distfiles="https://github.com/pithos-day/moonshade/archive/refs/tags/v${version}.tar.gz"
-checksum=754f11b6017ed213c6ea5cc48d7fca62b83b161e075d89f65c12fa796f3a348b
+checksum=9887f7d3fa630133e2804d60a6eb87905559035ae952ca9ade7ce83fd8e0edd7
 
 post_install() {
 	vlicense LICENSE
 	vdoc README.md
+	vman man/moonshade.1
+	vcompletion completions/moonshade.bash bash
+	vcompletion completions/_moonshade zsh
+	vcompletion completions/moonshade.fish fish
 	vcopy docs usr/share/doc/${pkgname}
 	vcopy examples usr/share/doc/${pkgname}
 }
