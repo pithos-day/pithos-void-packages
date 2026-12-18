@@ -1,13 +1,14 @@
 # Template file for 'ly'
 pkgname=ly
 version=1.5.0
-revision=1
+revision=2
 # void-packages の zig が古いため、ziglang.org 公式のビルド済み zig でビルドする。
 # zig 0.17 は zig-build build style の引数と互換性がないので build style は使わない。
 _zig_version=0.17.1
 archs="x86_64"
 build_wrksrc="ly"
-configure_args="-Dinit_system=runit -Ddest_directory=${DESTDIR} -Dconfig_directory=/etc
+# DESTDIR はテンプレートを読み込んだ後に設定されるので、-Ddest_directory は do_install で渡す。
+configure_args="-Dinit_system=runit -Dconfig_directory=/etc -Dprefix_directory=/usr
  --sysroot / --search-prefix /usr"
 makedepends="pam-devel libxcb-devel"
 short_desc="A lightweight TUI display manager"
@@ -18,15 +19,23 @@ distfiles="https://codeberg.org/fairyglade/ly/archive/v${version}.tar.gz
 checksum="115a7f7fb281803ca7f9e0ddbdf76834a53f7fa6bc702d766d03772ce1976dc3
  3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a"
 nopie_files=/usr/bin/ly
+conf_files="/etc/ly/config.ini /etc/pam.d/ly /etc/pam.d/ly-autologin"
 
-do_build() {
+_zig_build() {
 	export PATH="${wrksrc}/zig-x86_64-linux-${_zig_version}:${PATH}"
 	export ZIG_GLOBAL_CACHE_DIR=/host/zig
 
-	DESTDIR="zig-out" zig build ${makejobs} --prefix /usr --release=safe --verbose \
-		-Dcpu="${XBPS_ZIG_CPU}" install ${configure_args}
+	zig build ${makejobs} --release=safe --verbose -Dcpu="${XBPS_ZIG_CPU}" \
+		${configure_args} "$@"
+}
+
+do_build() {
+	# install.zig は zig-out/bin/ly を決め打ちで読むので、prefix は既定の zig-out のままにする。
+	_zig_build install
 }
 
 do_install() {
-	vbin zig-out/usr/bin/ly
+	# zig build の install は実行ファイルしか置かない。runit サービス、設定、PAM は
+	# installexe ステップ (install.zig) がインストールする。
+	_zig_build installexe -Ddest_directory="${DESTDIR}"
 }
