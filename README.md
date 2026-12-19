@@ -20,6 +20,7 @@ sudo xbps-install -S
 
 - `claude-code`
 - `intellij-idea`
+- `voicevox`
 
 使う場合は、手元の [void-packages](https://github.com/void-linux/void-packages) でビルドします。
 

@@ -1,0 +1,51 @@
+# Template file for 'voicevox'
+pkgname=voicevox
+version=0.26.3
+revision=1
+archs="x86_64"
+depends="hicolor-icon-theme xdg-utils"
+short_desc="Free Japanese text-to-speech and singing voice synthesis editor"
+license="custom:VOICEVOX"
+homepage="https://voicevox.hiroshiba.jp/"
+_raw="https://raw.githubusercontent.com/VOICEVOX/voicevox/${version}"
+distfiles="https://github.com/VOICEVOX/voicevox/releases/download/${version}/voicevox-linux-cpu-x64-${version}.tar.gz
+ ${_raw}/public/icon.png
+ ${_raw}/build/linux/voicevox.xml"
+checksum="9b395be0eaa9dd4b7309661e6203e273e8b4bb372553b5e8baab82de0a13a327
+ f48d57a428d707e24587f5742e64da7677711cf22d4cbaf51740415f84e0fa53
+ c54a4ec4c4e029b3afc7d48ecb1a12aca26598d3832fc7626139606a929dc8dd"
+skip_extraction="icon.png voicevox.xml"
+repository=nonfree
+# 利用規約で無断の再配布が禁止されているため CI ではビルドせず、ローカルでビルドする
+restricted=yes
+nostrip=yes
+nopie=yes
+
+do_install() {
+	local _distdir="${XBPS_SRCDISTDIR}/${pkgname}-${version}"
+
+	vmkdir usr/lib/voicevox
+	vcopy "*" usr/lib/voicevox
+
+	vmkdir usr/bin
+	ln -s ../lib/voicevox/voicevox ${DESTDIR}/usr/bin/voicevox
+
+	vinstall ${_distdir}/icon.png 644 usr/share/icons/hicolor/256x256/apps voicevox.png
+	vinstall ${_distdir}/voicevox.xml 644 usr/share/mime/packages
+
+	vmkdir usr/share/applications
+	cat > ${DESTDIR}/usr/share/applications/voicevox.desktop <<-_EOF
+		[Desktop Entry]
+		Type=Application
+		Name=VOICEVOX
+		Comment=Text-to-speech and singing voice synthesis editor
+		Exec=voicevox %U
+		Icon=voicevox
+		Terminal=false
+		Categories=AudioVideo;
+		MimeType=application/x-voicevox;
+		StartupWMClass=voicevox-cpu
+	_EOF
+
+	vlicense README.txt
+}
