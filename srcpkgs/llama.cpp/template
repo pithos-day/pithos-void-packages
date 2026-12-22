@@ -1,0 +1,45 @@
+# Template file for 'llama.cpp'
+pkgname=llama.cpp
+version=1.2.0
+revision=1
+# リリースの nightly-tag.txt にある、同じコミットのビルドタグ。Web UI の取得と --version の表示に使う。
+_build=13368
+_commit=7b923e60a
+build_style=cmake
+configure_args="-DLLAMA_USE_SYSTEM_GGML=ON -DLLAMA_BUILD_IS_DEV=OFF
+ -DLLAMA_BUILD_NUMBER=${_build} -DLLAMA_BUILD_COMMIT=${_commit}
+ -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+ -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF"
+hostmakedepends="pkg-config"
+makedepends="ggml-devel libgomp-devel openssl-devel"
+# 自動で付く依存は ggml>=1.2.0_1 だが、1.2.0 は ggml 1.3.0 の API を使う。
+depends="ggml>=1.3.0_1"
+# ggml に含まれる libggml-cpu.so.1 が、void-packages の common/shlibs に登録されていない。
+allow_unknown_shlibs=yes
+short_desc="LLM inference in C/C++"
+license="MIT"
+homepage="https://github.com/ggml-org/llama.cpp"
+changelog="https://github.com/ggml-org/llama.cpp/releases"
+distfiles="https://github.com/ggml-org/llama.cpp/archive/refs/tags/v${version}.tar.gz
+ https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b${_build}/dist.tar.gz>llama-ui-b${_build}.tar.gz"
+checksum="37b7738ab4410424bc0534720c39b9cfd0157f2ee99f971b2428f512c386f895
+ 6362dd4391467b2fa53f2bfa4a4784cf248aab5c0f3c4a5240d76bcf4c25873e"
+skip_extraction="llama-ui-b${_build}.tar.gz"
+
+post_extract() {
+	# ここに置いたビルド済みの Web UI が llama-server に埋め込まれる (scripts/ui-assets.cmake)。
+	mkdir -p ui/apps/chat/dist
+	bsdtar -xf "${XBPS_SRCDISTDIR}/${pkgname}-${version}/llama-ui-b${_build}.tar.gz" \
+		-C ui/apps/chat/dist
+}
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+	vdoc tools/server/README.md README.server.md
+
+	# 開発用のファイルは配布しない。バージョンの付かない lib*-impl.so は実行時に使うので残し、
+	# リンク用のシンボリックリンクだけを消す。
+	rm -r "${DESTDIR}/usr/include" "${DESTDIR}/usr/lib/cmake" "${DESTDIR}/usr/lib/pkgconfig"
+	find "${DESTDIR}/usr/lib" -type l -name '*.so' -delete
+}
