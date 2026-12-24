@@ -1,6 +1,6 @@
 # Template file for 'moonshade'
 pkgname=moonshade
-version=1.0.0
+version=1.1.0
 revision=1
 build_style=cargo
 hostmakedepends="pkg-config"
@@ -11,7 +11,7 @@ license="MIT"
 homepage="https://github.com/pithos-day/moonshade"
 changelog="https://raw.githubusercontent.com/pithos-day/moonshade/main/CHANGELOG.md"
 distfiles="https://github.com/pithos-day/moonshade/archive/refs/tags/v${version}.tar.gz"
-checksum=9887f7d3fa630133e2804d60a6eb87905559035ae952ca9ade7ce83fd8e0edd7
+checksum=117f9b0518fb92356a7e8051584596ecce21e8cdeaee425c271148fa934dd899
 
 post_install() {
 	vlicense LICENSE
