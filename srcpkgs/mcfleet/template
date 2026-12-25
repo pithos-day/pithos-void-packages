@@ -1,0 +1,18 @@
+# Template file for 'mcfleet'
+pkgname=mcfleet
+version=0.1.0
+revision=1
+build_style=go
+go_import_path="github.com/pithos-day/mcfleet"
+short_desc="CLI to manage multiple Minecraft Java Edition servers on one machine"
+license="MIT"
+homepage="https://github.com/pithos-day/mcfleet"
+changelog="https://raw.githubusercontent.com/pithos-day/mcfleet/main/CHANGELOG.md"
+distfiles="https://github.com/pithos-day/mcfleet/archive/refs/tags/v${version}.tar.gz"
+checksum=33fc88c5e3cfaa1bb84ffdd27497851dc69763d4caa227cc165bc48351fc008f
+
+post_install() {
+	vlicense LICENSE
+	vdoc README.md
+	vcopy docs usr/share/doc/${pkgname}
+}
