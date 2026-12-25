@@ -1,6 +1,6 @@
 # Template file for 'mcfleet'
 pkgname=mcfleet
-version=0.1.0
+version=0.2.0
 revision=1
 build_style=go
 go_import_path="github.com/pithos-day/mcfleet"
@@ -9,7 +9,12 @@ license="MIT"
 homepage="https://github.com/pithos-day/mcfleet"
 changelog="https://raw.githubusercontent.com/pithos-day/mcfleet/main/CHANGELOG.md"
 distfiles="https://github.com/pithos-day/mcfleet/archive/refs/tags/v${version}.tar.gz"
-checksum=33fc88c5e3cfaa1bb84ffdd27497851dc69763d4caa227cc165bc48351fc008f
+checksum=0480fef6940281ca6f150e181d3fa89b6bba88227db02209969869236e980d62
+
+post_patch() {
+	# tarball には Git の情報がなく、go が版を埋め込めないので、代わりに表示する値を入れる
+	vsed -i internal/cli/cli.go -e "s/return \"（版の情報なし）\"/return \"${version}\"/"
+}
 
 post_install() {
 	vlicense LICENSE
